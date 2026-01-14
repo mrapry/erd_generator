@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERD Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar / Input Area -->
+        <div class="sidebar">
+            <div class="header">
+                <h1>ERD Creator</h1>
+                <p>Define your schema below</p>
+            </div>
+            <textarea id="schema-input" spellcheck="false" placeholder="User [icon: users, color: blue] {
+id string unique
+username string
+}
+
+// relation
+User.id(1) -> Post.id_user(m)"></textarea>
+            <div class="actions">
+                <button id="render-btn">Render Diagram</button>
+            </div>
+
+            <div class="toolbar"
+                style="margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                <p style="color:var(--text-secondary); font-size: 0.8rem; margin-bottom:0.5rem;">Controls</p>
+                <div style="display:flex; gap: 0.5rem;">
+                    <button id="fit-btn" class="secondary-btn">Fit Screen</button>
+                    <button id="center-btn" class="secondary-btn">Center</button>
+                    <button id="download-btn" class="secondary-btn">Download</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resizer Handle -->
+        <div class="sidebar-resizer" id="sidebar-resizer"></div>
+
+        <!-- Visualization Area -->
+        <div class="canvas-container" id="canvas-container">
+            <div id="zoom-layer" style="transform-origin: 0 0; width:100%; height:100%; position:absolute;">
+                <svg id="connections-layer"></svg>
+                <div id="diagram-area">
+                    <!-- Tables will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- html2canvas for export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
